@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Baseline Brutalist Signal Preset C Modified with Brown Accent for Okademia */
+
+    /* Preset C Core */
+    --background: #F5F3EE;
+    --foreground: #111111;
+    --primary: #E8E4DD;
+
+    /* Replaced Signal Red with the specific Okademia brown from user input/screenshot */
+    --accent: #87573A;
+
+    /* Additional structural colors */
+    --muted: #D1CEC5;
+    --muted-foreground: #5A5853;
+    --surface: #FCFAf5;
+    --surface-elevated: #FFFFFF;
+  }
+
+  html, body {
+    @apply bg-background text-foreground font-sans;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+  }
+}
+
+/* Micro-interaction globally applicable utilities - "Magnetic feel" */
+.magnetic-btn {
+  @apply relative overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)];
+}
+
+.magnetic-btn:hover {
+  transform: scale(1.03);
+}
+
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.magnetic-btn:hover::before {
+  opacity: 0.1;
+}
